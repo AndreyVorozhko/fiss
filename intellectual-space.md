@@ -20,7 +20,7 @@ An external mechanism is a mechanism used by the intellectual space but not part
 
 ### Principles
 
-**ZLOC** (**Z**ero **L**oose, zero **O**verhead **C**ontext) — do not lose useful context or create unnecessary context.
+**ZLOC** (**Z**ero **L**oss, zero **O**verhead **C**ontext) — do not lose useful context or create unnecessary context.
 
 ZLOC defines the overall goal of an intellectual space. The seven 7C principles describe its organization and maintenance:
 
