@@ -10,13 +10,13 @@ FISS is the filesystem-based standard that realizes this model.
 
 ### Logical Model
 
-An intellectual space contains logical artifacts. A logical artifact is identified by its purpose, not by a path or format. It may represent knowledge, a rule, current state, a decision, a plan, evidence, or another project concern.
+An intellectual space contains logical artifacts. A logical artifact is identified by its purpose, not by a path or format. It MAY represent knowledge, a rule, current state, a decision, evidence, or another project concern. Operational artifacts created during execution of a specific task are not part of the project's intellectual space and MUST NOT be stored inside the `FISS/` directory.
 
-Artifacts may relate to one another. The space should make those relationships understandable and should help a person or agent determine which context applies to a particular task.
+Artifacts MAY relate to one another. The space SHOULD make those relationships understandable and SHOULD help a person or agent determine which context applies to a particular task.
 
-Knowledge is canonical by default. It is derived only when explicitly marked with the exact, non-localized marker `Derived from:` and linked to its source or sources. The same knowledge must not be maintained independently in multiple places: one representation remains canonical and every other representation is derived.
+Knowledge is canonical by default. It is derived only when explicitly marked on a dedicated line or block with the exact, non-localized marker `Derived from:` followed by Markdown links to its source or sources. The same knowledge MUST NOT be maintained independently in multiple places: one representation remains canonical and every other representation MUST be derived.
 
-An external mechanism is a mechanism used by the intellectual space but not part of the project or its intellectual space. Skills, task trackers, documentation systems, version-control systems, tools, and processes are examples. External mechanisms remain independent, while project rules may override how they are applied without modifying the mechanisms themselves.
+An external mechanism is a mechanism used by the intellectual space but not part of the project or its intellectual space. Skills, task trackers, documentation systems, version-control systems, tools, and processes are examples. External mechanisms remain independent, while project rules MAY override how they are applied without modifying the mechanisms themselves.
 
 ### Principles
 

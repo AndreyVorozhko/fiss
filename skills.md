@@ -4,24 +4,22 @@
 
 ## FISS and Agent Skills
 
-Skills belong to the intellectual space in a broad sense. However, skill formats, storage, installation, discovery, and invocation lie outside FISS. The standard does not require storing skills inside `FISS/`.
+Agent skills are external mechanisms used alongside the intellectual space, not part of the space itself. Skill formats, storage, installation, discovery, and invocation lie outside FISS. The standard does not require storing skills inside `FISS/`.
 
 Interactions with external skills rely on the [“Keep external mechanisms independent” principle](./intellectual-space.md#principle-composable): external mechanisms remain independent, while the standard supports a project-level override mechanism to adapt their behavior without modifying the mechanisms themselves.
 
-If the project uses overrides, the root index must include a link to `FISS/overrides/INDEX.md` with the read condition "Read before using any skill." For example:
+If the project uses overrides, the root index MUST include a link to `FISS/overrides/INDEX.md` with a read condition requiring it before using any external mechanism (including agent skills). For example:
 
 ```markdown
 - [Project Overrides](overrides/INDEX.md)
-  Read when: using or preparing to use any skill.
+  Read when: using or preparing to use any external mechanism (including agent skills).
 ```
 
 ### Operational Artifacts
 
-An **operational artifact** is an artifact that is not merely descriptive, but is actively utilized during work as a functional component of the process.
+An **operational artifact** is an artifact created during the execution of a specific task that records its intermediate result or working state and serves as input for subsequent lifecycle stages and other participants in the work. Operational artifacts are not part of the project's intellectual space and MUST NOT reside inside the `FISS/` directory. By contrast, a dedicated handoff state file (such as `FISS/state/fiss-handoff.md`), if used, is a state artifact of the intellectual space itself and is resolved separately under the handoff protocol rules.
 
-An intellectual space comprises more than static knowledge and instructions. It includes operational artifacts that guide a task through its lifecycle. For example, a statement defines the task, a plan guides execution, and verification evidence substantiates task completion.
-
-One possible workflow:
+For example, a task statement defines the task, a plan guides execution, and verification evidence substantiates task completion. One possible workflow:
 
 ```text
 intent → statement → research → decisions → plan → changes → result → verification
@@ -29,9 +27,9 @@ intent → statement → research → decisions → plan → changes → result 
 
 This is an illustrative workflow, not a FISS mandate. Process stages may produce operational artifacts; a dedicated file for each stage is not required. The operational nature is determined by an artifact's role in the workflow, not its format, directory, or retention period.
 
-A skill must reference operational artifacts by logical purpose and may define a **default filename**. For example, a planning skill creates a plan in `plan.md`, while an execution skill reads and executes that artifact. Skills operating on the same artifact must use consistent logical naming and default filenames, or adhere to project-defined mappings.
+A FISS-compatible skill identifies operational artifacts by logical purpose and may define a **default filename**. For example, a planning skill creates a plan in `plan.md`, while an execution skill reads and executes that artifact. FISS-compatible skills operating on the same artifact resolve it to the same project-configured location.
 
-The project specifies the location of operational artifacts in a relevant document in `FISS/overrides/`:
+A project MAY define one or both of the following — in `FISS/overrides/` when overriding an external mechanism's default path, or in `FISS/knowledge/project/` for standalone project workspace rules:
 
 ```markdown
 Operational artifacts for the current task are located in `_currenttask/`.
@@ -48,18 +46,18 @@ This rule specifies the full path for a particular artifact and overrides its de
 Before reading or creating an operational artifact, an agent MUST resolve its location in the following order:
 
 1. Explicit project path for the specific logical artifact;
-2. Shared task-artifact directory plus the skill default filename;
-3. Repository convention or skill default behavior.
+2. Shared task-artifact directory plus the default filename;
+3. Repository convention or external mechanism default.
 
-Skills using the same operational artifact within a task must resolve to the same location. If an existing artifact is in another location or rules conflict, resolve discrepancies via canonical source rules rather than creating duplicate instances. For parallel tasks, provide separate task workspaces or another unambiguous method to distinguish artifacts.
+Skills using the same operational artifact within a task resolve it to the same location. If an existing artifact is in another location or rules conflict, resolve discrepancies via the project's source rules rather than creating duplicate instances.
 
 ### Project Overrides
 
-`FISS/overrides/` contains project-specific overrides to the rules and behavior of **mechanisms external to the project and its intellectual space** that are used by the project. For example, skills. Project-specific rules and behaviors that do not override external mechanisms should be stored in `FISS/knowledge/project/`.
+`FISS/overrides/` contains **ONLY** project-specific overrides to rules, default settings, or adaptation points already defined by **external mechanisms** used by the project (such as agent skills, tools, or processes). Standalone project rules, standards, and behaviors that do not override an external mechanism MUST be stored in `FISS/knowledge/project/` (or in `FISS/BOOTSTRAP.md` if baseline context).
 
 A skill should embody portable reasoning and procedures. A project may tailor where artifacts reside, how records are formatted, what constitutes acceptable verification, and when an agent must pause for human review. These project-specific rules should not be hardcoded into skills, which would undermine portability.
 
-For such rules, an optional composite area `FISS/overrides/` is recommended:
+Overrides are OPTIONAL; however, if a project uses overrides, `FISS/overrides/` MUST be a composite area with `INDEX.md`:
 
 ```text
 FISS/
@@ -71,7 +69,7 @@ FISS/
     │   ├── open-questions.md
     │   ├── adr.md
     │   ├── risks.md
-    │   ├── task-execution.md
+    │   └── task-execution.md
     ├── governance.md
     ├── artifacts.md
     ├── templates.md
@@ -81,9 +79,9 @@ FISS/
     └── style.md
 ```
 
-This is an illustrative structure, not a mandatory set of files. Create only documents where the project genuinely customizes or standardizes a rule. `FISS/overrides/INDEX.md` remains the single entry point as the area expands. Maintain a single entry point, avoiding parallel competing rule definitions.
+This is an illustrative structure, not a mandatory set of files. Create only documents where the project genuinely overrides a rule or default of an external mechanism. `FISS/overrides/INDEX.md` remains the single entry point as the area expands. A project MUST maintain a single entry point and MUST NOT maintain a parallel override entry point elsewhere.
 
-`FISS/overrides/INDEX.md` links to active override documents with read conditions. Applicability is determined by the subject matter, not by skill names: skills can be renamed, combined, or refactored. Skill names are not needed for navigation. For example:
+`FISS/overrides/INDEX.md` links to active override documents with read conditions. An override path, navigation entry, or `Read when:` condition MAY explicitly name the overridden external mechanism or skill (for example, `FISS/overrides/skills/writing-plans.md` and mentioning the skill name in `Read when:`). When an override rule applies across multiple mechanisms, grouping navigation by the subject of the rule SHOULD be preferred. For example:
 
 ```markdown
 # Project Overrides
@@ -94,17 +92,17 @@ This is an illustrative structure, not a mandatory set of files. Create only doc
   Read when: planning verification and confirming completion.
 ```
 
-In this example, `skills/` is a container within `FISS/overrides/`: links to its documents reside in `FISS/overrides/INDEX.md`. A standalone `FISS/skills/` area is not created. Rules, state transitions, and lifecycle behaviors for skills reside in overrides, while active questions, risks, and decisions belong in their respective areas or external tools.
+In this example, `skills/` is a container within `FISS/overrides/`: links to its documents reside in `FISS/overrides/INDEX.md`. A standalone `FISS/skills/` area is not created. Rules, state transitions, and lifecycle behaviors overriding external mechanisms reside in `FISS/overrides/`, while active questions, risks, and decisions belong in their respective areas or external tools.
 
-Before using any skill, an agent MUST read the override entry point if it exists, and select applicable documents according to read conditions. Reading all override documents is not required. This is a foundational rule for agent-project interaction that need not be repeated in each skill.
+Before using any external mechanism (including agent skills), an agent MUST read the override entry point if it exists, and select applicable documents according to read conditions. Reading all override documents is not required. This is a foundational rule for agent-project interaction that need not be repeated in each skill.
 
-In the absence of an explicit rule, the agent applies explicit project rules, followed by detected repository conventions, and finally skill defaults. An override replaces only the behavior it explicitly defines; other skill rules remain intact. Conflicts with other explicit project rules are resolved via source rules. Overrides do not bypass runtime execution limits; if a rule cannot be applied, the agent must report the situation to a human.
+In the absence of an explicit override, the agent applies other explicit project rules and canonical sources, followed by detected repository conventions, and finally the external mechanism's default (for example, the skill default). An override replaces only the behavior it explicitly defines; other rules of the external mechanism remain intact. Conflicts with other explicit project rules MUST be resolved via source rules. Overrides do not bypass runtime execution limits; if a rule cannot be applied, the agent MUST report the situation to a human.
 
-Overrides are canonical human-readable documents, not opaque variable tables. They articulate rules directly and reference existing knowledge, external systems, and project artifacts. A separate YAML configuration with identical settings is unnecessary. Where tools require machine formats, they must be generated as derived knowledge of canonical documents and contain `Derived from:` with links to those documents.
+Overrides are canonical human-readable documents, not opaque variable tables. They articulate rules directly and reference existing knowledge, external systems, and project artifacts. A separate YAML configuration with identical settings is unnecessary. Where tools require machine formats, they MAY exist only as derived knowledge of canonical documents and MUST contain `Derived from:` with links to those documents.
 
 ### What Can Be Overridden
 
-The following categories outline common project rule customizations. All paths in the last column are relative to the project root:
+The following categories outline common customizations. These documents are placed in `FISS/overrides/` **only when overriding an external mechanism**; otherwise, standalone project rules in these categories belong in `FISS/knowledge/project/` (or `FISS/BOOTSTRAP.md`). All paths in the last column are relative to the project root:
 
 | Category | What the Document Governs | Example Files |
 | --- | --- | --- |
@@ -113,7 +111,7 @@ The following categories outline common project rule customizations. All paths i
 | Artifacts and Paths | Locations of ADRs, domain knowledge, open questions, risks, glossaries; shared task artifact directory and specific artifact paths | `FISS/overrides/artifacts.md` |
 | Templates and Formats | Structures of ADRs, task plans, risk logs, prescriptive rules, commit messages, PR descriptions | `FISS/overrides/templates.md` |
 | Verification | Verification commands, acceptable evidence, completion criteria, required independent reviews | `FISS/overrides/verification.md` |
-| Orchestration | Retry limits, model and role assignments, disambiguation rules, concurrency, worktrees | `FISS/overrides/orchestration.md` |
+| Orchestration | Retry limits, model and role assignments, disambiguation rules | `FISS/overrides/orchestration.md` |
 | Context and Memory | Context compaction thresholds, checkpoints, knowledge consolidation, obsolescence signals | `FISS/overrides/context-and-memory.md` |
 | Language and Style | Documentation languages, communication register, author voice, cognitive bias checks | `FISS/overrides/style.md` |
 
@@ -143,26 +141,28 @@ This document does not modify the skill itself. It clarifies how the skill must 
 
 ### Operational Artifacts and Portability
 
-A skill working with an operational artifact must not assume its specific location.
+A FISS-compatible skill working with an operational artifact does not assume a fixed project location.
 
-For example, a skill may operate on a task plan and set a specific filename for it, such as `plan.md`, but must not assume that this file is always located in:
+For example, a skill may operate on a task plan and set a default filename for it, such as `plan.md`, without assuming that this file is always located in:
 
 ```text
 _currenttask/plan.md
 ```
 
-We can define a common directory for all operational artifacts, for example in `FISS/overrides/artifacts.md` like this:
+When overriding external mechanism defaults, the project can define a shared directory for operational artifacts — and, if needed, an explicit path for a specific artifact — in `FISS/overrides/artifacts.md`:
 
 ```md
-# Skills
+# Operational Artifacts
 
 All operational artifacts in the project are stored in the `_currenttask/` directory.
+
+The task plan operational artifact is located at `_currenttask/task-plan.md`.
 ```
 
-If it is necessary to change the artifact's filename (when it is specified inside the skill as `plan.md`), this is an override of skill behavior, which can be configured in `FISS/overrides/skills/writing-plans.md` like this:
+By contrast, overrides of a specific skill's workflow or behavior (rather than artifact paths) belong in `FISS/overrides/skills/<skill-name>.md`, for example `FISS/overrides/skills/writing-plans.md`:
 
 ```md
-# Paths
+# Writing Plans
 
-The operational artifact of the current task plan must be located at `_currenttask/task-plan.md`
+When preparing a plan for this project, include a rollback section for every database migration step.
 ```

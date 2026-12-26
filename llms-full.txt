@@ -15,9 +15,9 @@ In practice, its foundation can be organized as a `FISS/` directory in the proje
 
 **FISS (File-based Intellectual Space Standard)** is the filesystem-based realization of the intellectual-space model. It describes how to organize the `FISS/` directory so that a team member or AI agent can locate needed information and understand when to read it.
 
-The standard defines organization, navigation, and the synchronization state needed to hand the intellectual space between work items; the project team defines the content and general work lifecycle. FISS does not prescribe product architecture, development methodology, toolchains, task tracking, or project documents beyond two required root files. Existing issue tracking, documentation, and version-control systems continue to fulfill their functions.
+The standard defines organization, navigation, and the synchronization state needed to hand the intellectual space between work items; the project team defines the content and general work lifecycle. FISS does not prescribe product architecture, development methodology, toolchains, task tracking, or project documents beyond two required root files and documenting the chosen handoff mechanism in `FISS/BOOTSTRAP.md` (or in project rules under `FISS/knowledge/project/`, if used). Existing issue tracking, documentation, and version-control systems continue to fulfill their functions.
 
-In this document, **"MUST"**, **"REQUIRED"**, and **"SHALL"** indicate normative requirements; **"SHOULD"** and **"RECOMMENDED"** indicate recommendations; **"MAY"** indicates optional choices. Examples do not require reproducing their exact structure.
+In this document, **MUST**, **MUST NOT**, and **REQUIRED** indicate normative requirements; **SHOULD**, **SHOULD NOT**, and **RECOMMENDED** indicate recommendations; **MAY** and **OPTIONAL** indicate optional choices. Examples do not require reproducing their exact structure.
 
 
 ---
@@ -32,13 +32,13 @@ FISS is the filesystem-based standard that realizes this model.
 
 ### Logical Model
 
-An intellectual space contains logical artifacts. A logical artifact is identified by its purpose, not by a path or format. It may represent knowledge, a rule, current state, a decision, a plan, evidence, or another project concern.
+An intellectual space contains logical artifacts. A logical artifact is identified by its purpose, not by a path or format. It MAY represent knowledge, a rule, current state, a decision, evidence, or another project concern. Operational artifacts created during execution of a specific task are not part of the project's intellectual space and MUST NOT be stored inside the `FISS/` directory.
 
-Artifacts may relate to one another. The space should make those relationships understandable and should help a person or agent determine which context applies to a particular task.
+Artifacts MAY relate to one another. The space SHOULD make those relationships understandable and SHOULD help a person or agent determine which context applies to a particular task.
 
-Knowledge is canonical by default. It is derived only when explicitly marked with the exact, non-localized marker `Derived from:` and linked to its source or sources. The same knowledge must not be maintained independently in multiple places: one representation remains canonical and every other representation is derived.
+Knowledge is canonical by default. It is derived only when explicitly marked on a dedicated line or block with the exact, non-localized marker `Derived from:` followed by Markdown links to its source or sources. The same knowledge MUST NOT be maintained independently in multiple places: one representation remains canonical and every other representation MUST be derived.
 
-An external mechanism is a mechanism used by the intellectual space but not part of the project or its intellectual space. Skills, task trackers, documentation systems, version-control systems, tools, and processes are examples. External mechanisms remain independent, while project rules may override how they are applied without modifying the mechanisms themselves.
+An external mechanism is a mechanism used by the intellectual space but not part of the project or its intellectual space. Skills, task trackers, documentation systems, version-control systems, tools, and processes are examples. External mechanisms remain independent, while project rules MAY override how they are applied without modifying the mechanisms themselves.
 
 ### Principles
 
@@ -71,7 +71,7 @@ Other standards may realize the intellectual-space model using databases, APIs, 
 
 Methods, concepts, and tools mentioned in this document — such as DDD (Domain-Driven Design), ADR (Architecture Decision Records), task trackers, and agent skills — are outside FISS. Mentioning them illustrates how a project can organize relevant materials. It does not make these methods mandatory nor incorporate their rules into FISS requirements.
 
-The team independently selects how to describe domain models, record decisions, plan and track work, and choose tools and enforcement mechanisms. FISS specifies how to arrange selected materials and provide navigation, and defines only the synchronization state needed to hand the intellectual space between work items. It does not define a general task lifecycle or require hooks, CI/CD, version control, or a task tracker.
+The team independently selects how to describe domain models, record decisions, plan and track work, and choose tools and enforcement mechanisms. FISS specifies how to arrange selected materials and provide navigation, and defines only the synchronization state needed to hand the intellectual space between work items so that useful context is not lost. It does not manage parallel work (concurrency, branching, or worktrees), define a general task lifecycle, or require hooks, CI/CD, version control, or a task tracker.
 
 
 ---
@@ -102,9 +102,11 @@ Minimal `FISS/INDEX.md`:
 
 In `FISS/BOOTSTRAP.md`, briefly explain the purpose of the project, key rules and constraints, critical definitions, and peculiarities without which the project could easily be misunderstood.
 
-This file must remain concise. Information needed only for a specific area of work should be placed in that area. This approach implements the [“Start small” principle](./intellectual-space.md#principle-compact): in a small project, all substantive content can fit within `FISS/BOOTSTRAP.md`; `FISS/INDEX.md` remains mandatory. Artificially splitting short text is not required — information and structures are added only when actual content or context needs arise.
+This minimal two-file structure conforms to FISS provided that the project records its chosen handoff mechanism (for example, an external mechanism via VCS/git hooks/CI/CD or an existing canonical state mechanism) in `FISS/BOOTSTRAP.md` (or in project rules under `FISS/knowledge/project/`, if used), and NOT in `FISS/INDEX.md`. If the project instead uses a dedicated handoff file inside `FISS/` (such as `FISS/state/fiss-handoff.md`), that file MUST be reachable through `FISS/INDEX.md` navigation. FISS does not require VCS, hooks, CI/CD, or a task tracker.
 
-For the team, it is recommended to add a link to `FISS/INDEX.md` in the project README or another familiar starting point. If the project uses `AGENTS.md` or another root instruction file for AI agents, that file MUST direct agents to `FISS/INDEX.md` and MUST NOT duplicate space content.
+`FISS/BOOTSTRAP.md` SHOULD remain concise. Information needed only for a specific area of work SHOULD be placed in that area. This approach implements the [“Start small” principle](./intellectual-space.md#principle-compact): in a small project, all substantive content can fit within `FISS/BOOTSTRAP.md`; `FISS/INDEX.md` remains mandatory. Artificially splitting short text is not required — information and structures are added only when actual content or context needs arise.
+
+For the team, it is RECOMMENDED to add a link to `FISS/INDEX.md` in the project README or another familiar starting point. If the project uses `AGENTS.md` or another root instruction file for AI agents, that file MUST direct agents to `FISS/INDEX.md` and MUST NOT duplicate space content.
 
 
 ---
@@ -113,7 +115,7 @@ For the team, it is recommended to add a link to `FISS/INDEX.md` in the project 
 
 ## Referencing the Standard
 
-In `FISS/INDEX.md`, it is recommended to include a link to the standard and the edition in use. For maximum resilience, it is recommended to provide both the primary link to the official standard website (`https://fiss.vorozhko.ru`) and a fallback link to its official Git repository mirror on GitHub: [`https://github.com/AndreyVorozhko/fiss`](https://github.com/AndreyVorozhko/fiss) for scenarios when the site is unavailable or work is conducted in an offline environment.
+In `FISS/INDEX.md`, it is RECOMMENDED to include a link to the standard and the edition in use. For maximum resilience, it is RECOMMENDED to provide both the primary link to the official standard website (`https://fiss.vorozhko.ru`) and a fallback link to its official Git repository mirror on GitHub: [`https://github.com/AndreyVorozhko/fiss`](https://github.com/AndreyVorozhko/fiss) for scenarios when the primary site is unavailable.
 
 For the edition in use, provide a permanent link to its specific version or page (for example, the versioned AI context `https://fiss.vorozhko.ru/v1.0.0/llms.txt` or the version branch on the GitHub mirror `https://github.com/AndreyVorozhko/fiss/blob/v1.0.0/llms.txt`).
 
@@ -123,7 +125,7 @@ Recommended example of providing both links in `FISS/INDEX.md`:
 - [File-based Intellectual Space Standard](https://fiss.vorozhko.ru/v1.0.0/llms.txt)
   Read when: creating or modifying the intellectual space structure or verifying conformance.
 - [File-based Intellectual Space Standard (GitHub Mirror)](https://github.com/AndreyVorozhko/fiss/blob/v1.0.0/llms.txt)
-  Read when: https://fiss.vorozhko.ru is unavailable or working in an offline environment.
+  Read when: https://fiss.vorozhko.ru is unavailable.
 ```
 
 Automated validation tools (such as rule `FISS-R011` in `fiss-lint`) accept either link individually as well as having both links present.
@@ -143,7 +145,7 @@ Reading the entire standard before each task is not required.
 
 The core mission of an index is to answer: **"when is this material applicable context for work?"**, rather than trying to predict low-level filesystem operations (such as reading versus modifying a file).
 
-The `Read when:` marker designates a **context applicability condition** (entry into working context). It is not merely a mechanical command to open a file; it specifies the situational trigger under which the material must be loaded into the working context of a person or AI agent.
+The `Read when:` marker designates a **context applicability condition** (entry into working context). It is not merely a mechanical command to open a file; it specifies the situational trigger under which the material MUST be loaded into the working context of a person or AI agent.
 
 Every navigation entry in an index file follows a strict three-element pipeline:
 
@@ -156,10 +158,17 @@ non-empty condition (situational trigger)
 ```
 
 The standard establishes a **strict two-line format** for every navigation link:
-1. First line — Markdown link to the target document or index: `- [Title](target)`
+1. First line — Markdown link to the target document, index, or external URL: `- [Title](target)`
 2. Second line — An attached line indented by 2 spaces containing an explicit read condition marker and a non-empty condition: `  Read when: condition`
 
 The read condition marker MUST always be the English text `Read when:`. It MUST NOT be localized or translated into other languages. This ensures deterministic parsing by automated tools and linters (such as `fiss-lint`) without the overhead or ambiguity of language detection.
+
+Index links fall into two categories:
+
+- **Local links within the space:** MUST target a Markdown file (`.md`) or the `INDEX.md` of a composite area, MUST NOT target a bare directory without `INDEX.md`, and MUST resolve to an existing file.
+- **External HTTP(S) links** (for example, to the FISS specification, `llms.txt`, or an external canonical tracker): MAY be included in indexes when formatted strictly as a two-line entry with `Read when:`.
+
+Non-Markdown assets (for example, `.svg` or `.png` diagrams) MUST be referenced in index navigation through a wrapper Markdown document that embeds or links to the asset — and contains `Derived from:` when the asset is derived (for example, in `FISS/human/hmm/`) — so that local index links always target Markdown files.
 
 Example root index for a project with multiple areas:
 
@@ -183,7 +192,7 @@ A natural question may arise: if we not only read files but also modify them, sh
 In FISS, there is **intentionally no `Modify when` marker**, and it should not be introduced for fundamental architectural reasons:
 
 1. **`Read when` defines entry into context, not a filesystem operation.** The index defines under what conditions the material becomes part of the task's working context.
-2. **Modifying a file is a natural consequence of working in that context.** If an agent or engineer is modifying project architecture, they must consult the material describing architecture (`Read when: modifying system components...`), and upon completing the change, update it to align with the new reality.
+2. **Modifying a file is a natural consequence of working in that context.** If an agent or engineer is modifying project architecture, they consult the material describing architecture (`Read when: modifying system components...`), and upon completing the change, update it to align with the new reality.
 3. **FISS does not manage file lifecycles.** The standard defines intellectual space organization and navigation, leaving lifecycles and processes to the project. Introducing `Modify when` would turn navigation into a file lifecycle management language and overburden navigation syntax with redundant markers.
 
 The context operational model is straightforward:
@@ -213,7 +222,7 @@ A frequent anti-pattern in loose documentation is formatting links as passive an
 ```
 
 This violates the standard on multiple counts:
-1. **Targeting a bare directory**: A navigation link MUST target a specific file (`.md`) or an area's `INDEX.md`, not an untyped filesystem directory.
+1. **Targeting a bare directory**: A local navigation link MUST target a specific Markdown file (`.md`) or an area's `INDEX.md`, not an untyped filesystem directory.
 2. **Missing marker**: The required read condition marker (`Read when:`) is absent.
 3. **Passive description instead of condition**: The phrase "Contains project knowledge" states what is stored inside, rather than explaining the situational trigger — the working situation where a person or agent must load that context.
 4. **Single-line format**: The read condition MUST reside on a separate line indented by 2 spaces.
@@ -222,7 +231,7 @@ The label "Domain Knowledge" only describes content. The read condition "Read wh
 
 Enforcing a strict two-line format and an explicit marker makes navigation deterministic and reliably verifiable: automated linters (e.g., `fiss-lint`) and validation skills (`fiss-validate`) can unambiguously check navigation integrity without heuristic guesswork.
 
-Following the [“Separate navigation from content” principle](./intellectual-space.md#principle-context-first), an index must remain concise: links, context applicability conditions, and necessary navigational notes. Detailed content belongs in the referenced documents. This enables moving from general context to specifics on demand.
+Following the [“Separate navigation from content” principle](./intellectual-space.md#principle-context-first), an index MUST focus on navigation and remain concise: links, context applicability conditions, and necessary navigational notes. Detailed content belongs in the referenced documents. This enables moving from general context to specifics on demand.
 
 ### An Area Can Be a File or a Directory
 
@@ -230,9 +239,9 @@ An **area** is a thematically coherent unit in an intellectual space, such as pr
 
 | Form | When to Use | Naming Rule |
 | --- | --- | --- |
-| Single file | The topic fits in one document | The filename is determined by the project |
+| Single file | The topic fits in one document | The filename is determined by the project (except reserved names where applicable) |
 | Directory with `INDEX.md` — composite area | The topic spans multiple documents | `INDEX.md` serves as the entry point |
-| Directory without `INDEX.md` — container | Groups related areas together | Links to child areas reside in the enclosing index |
+| Directory without `INDEX.md` — container | Groups related areas or nested subdirectories | Links to child files and areas reside in an enclosing index |
 
 For example, `FISS/knowledge/` can serve as a container:
 
@@ -251,9 +260,11 @@ FISS/
 
 In this example, the root index links to `FISS/knowledge/project/architecture.md` and `FISS/knowledge/subject/INDEX.md`. The index `FISS/knowledge/subject/INDEX.md` navigates its area materials. A separate `FISS/knowledge/INDEX.md` is not required.
 
-Filenames of single-file areas and other substantive documents, like `access.md`, are determined by the project. The standard reserves the names `INDEX.md` for navigation points and `BOOTSTRAP.md` for the required baseline context.
+Subdirectories inside `FISS/knowledge/` (`subject/`, `project/`), `FISS/human/` (`knowledge/`, `hmm/`), and their nested subdirectories (such as `FISS/knowledge/project/frontend/` below) MAY function either as composite areas with `INDEX.md` or as containers without their own `INDEX.md`, provided all their child files and areas are directly reachable from an enclosing index.
 
-All used areas must be reachable through navigation from `FISS/INDEX.md`. The index of a composite area must navigate to its materials and child areas; through a container, links point directly to nested areas. Every index link must adhere to the strict two-line format with a read condition marker.
+Filenames of single-file areas and other substantive documents, like `access.md`, are determined by the project. The standard reserves `INDEX.md` for navigation entry points and `BOOTSTRAP.md` for the required baseline context; when their corresponding containers are used, the single-file area names `subject.md` and `project.md` are reserved inside `FISS/knowledge/`, and `knowledge.md` and `hmm.md` are reserved inside `FISS/human/`.
+
+All used areas MUST be reachable through navigation from `FISS/INDEX.md`. The index of a composite area MUST navigate to its materials and child areas; through a container, links point directly to nested files and areas. Every index link MUST adhere to the strict two-line format with a read condition marker.
 
 ### Expanding an Area
 
@@ -268,11 +279,11 @@ FISS/state/                 FISS/state/
                                 └── access-policy.md
 ```
 
-When making this transition, update all incoming links. The new `INDEX.md` follows the same navigation rules as the root index.
+When making this transition, all incoming links MUST be updated. The new `INDEX.md` follows the same navigation rules as the root index.
 
 ### Structure for Future Decomposition
 
-In single-file areas, it is recommended to design a modular structure from the outset that can easily be divided into separate files as the document grows. This helps adhere to the [“Start small” principle](./intellectual-space.md#principle-compact): starting with a simple single file while proactively preventing friction during future decomposition.
+In single-file areas, it is RECOMMENDED to design a modular structure from the outset that can easily be divided into separate files as the document grows. This helps adhere to the [“Start small” principle](./intellectual-space.md#principle-compact): starting with a simple single file while proactively preventing friction during future decomposition.
 
 When the material within a file is organized into logically self-contained sections and subsections, each section becomes a natural candidate for extraction into a separate document or child area without having to untangle or rewrite intertwined text.
 
@@ -329,18 +340,20 @@ When this file grows large, its clean modular structure allows it to be naturall
 
 ## Information Areas
 
-The standard defines optional information areas. A team creates only what it needs. Structuring information into distinct areas realizes the [“Distinguish information types” principle](./intellectual-space.md#principle-classified): durable knowledge, current state, and rules governing changes serve different purposes. Canonicality belongs to particular knowledge and its source, not to an area. An area can be represented by a single file or by a directory with `INDEX.md`; its structure should be organized modularly from the start, designing sections with future decomposition in mind. Paths in the table show directory-based setups:
+The standard defines optional information areas. A team creates only what it needs. Structuring information into distinct areas realizes the [“Distinguish information classes” principle](./intellectual-space.md#principle-classified): durable knowledge, current state, and rules governing changes serve different purposes. Canonicality belongs to particular knowledge and its source, not to an area. An area can be represented by a single file or by a directory with `INDEX.md` (with `FISS/overrides/` as an exception that MUST always be a composite area with `INDEX.md` when used); directories such as `subject/`, `project/`, `knowledge/`, and `hmm/` and their nested subdirectories MAY also act as containers without `INDEX.md` when all child files and areas are reachable from an enclosing index (see [Navigation Model](./navigation.md)). Area structure SHOULD be organized modularly from the start, designing sections with future decomposition in mind. Paths in the table show directory-based setups:
 
 | Area | Purpose | Example Contents |
 | --- | --- | --- |
 | `FISS/knowledge/subject/` | Domain knowledge the project operates within | Concepts, business rules, processes, domain invariants |
 | `FISS/knowledge/project/` | Durable knowledge about the project itself | Architecture, project terms, environment, conventions, practices |
 | `FISS/state/` | Current information that can affect work | Handoff synchronization state, open questions, active risks, temporary constraints |
-| `FISS/overrides/` | Project rules for applying agent skills | Skill behaviors and lifecycles, templates, verification criteria, human governance |
+| `FISS/overrides/` | Project overrides for external mechanisms (including agent skills); always a composite area with `INDEX.md` when used | Overrides of external mechanism behaviors, lifecycles, templates, verification criteria, human governance |
 | `FISS/human/knowledge/` | Standalone knowledge primarily for humans | Observations, personal context, explanatory notes |
 | `FISS/human/hmm/` | Derived Human Mental Model representations | Domain concept maps, architecture diagrams |
 
-The team may add custom areas. Standard structural and navigation rules apply to them.
+The team MAY add custom areas inside `FISS/`. All standard structural and navigation rules apply to them.
+
+`FISS/overrides/` contains ONLY overrides of rules, default settings, or adaptation points already defined by an external mechanism (such as an agent skill, tool, or process). Standalone project rules, standards, and conventions that do not override an external mechanism MUST be stored in `FISS/knowledge/project/` (or in `FISS/BOOTSTRAP.md` if baseline context).
 
 ### Knowledge: Domain and Project
 
@@ -358,24 +371,24 @@ Durable knowledge may also evolve over time. Its distinction from current state 
 
 `FISS/state/` describes the **current situation** that can affect work: open questions, active risks, and temporary constraints.
 
-FISS requires handoff semantics, not a particular file. A project may represent the handoff in an existing canonical state mechanism or in a separate operational artifact. `FISS/state/fiss-handoff.md` is a recommended default, not a mandatory path; resolve any artifact location using the standard operational-artifact rules and expose it through applicable navigation. The record identifies the FISS synchronization state and current work item, linking to an external canonical task source rather than duplicating task status or maintaining a task registry.
+FISS requires handoff semantics, not a particular file. A project MAY use an external mechanism, an existing canonical state mechanism, or a dedicated state file. If a separate handoff file is used, it is a state artifact of the intellectual space itself — not an operational artifact of a task. Its location is resolved via the explicit path configured by the project (in `FISS/BOOTSTRAP.md` or project rules under `FISS/knowledge/project/`), or otherwise the recommended default path `FISS/state/fiss-handoff.md`. If it resides inside `FISS/`, it MUST be reachable through `FISS/INDEX.md` navigation. The record identifies the FISS synchronization state and current work item, linking to an external canonical task source rather than duplicating task status or maintaining a task registry.
 
-The state is `synchronized` when FISS-relevant outcomes are recorded and the space is ready for another independent work item. It is `pending` while a work item is current or its outcomes remain to be synchronized, and `unresolved` when a blocker needs a decision. Before starting new independent work, an agent determines the current state. From `synchronized`, the agent records the new work as `pending` before substantive work unless an applicable project-defined mechanism performs that transition. The identified work may continue while `pending`; different independent work may not begin. Projects may define another transition mechanism, but hooks, CI, version control, and task trackers are not required by FISS.
+The state is `synchronized` when FISS-relevant outcomes are captured in canonical sources or explicitly classified as not requiring persistence, and the space is ready for another independent work item. It is `pending` while a work item is current or its outcomes remain to be synchronized, and `unresolved` when a material conflict, ambiguity, or blocker requires a project resolution rule or human decision. Before starting a new independent work item, an agent determines the current state. From `synchronized`, the agent records the new work item and sets the state to `pending` before substantive work unless an applicable project-defined mechanism performs that transition. If a work item transitioned handoff to `pending` and produced no FISS-relevant outcomes, once that outcome is explicitly classified and no other blockers remain, the state MUST transition back to `synchronized`. The identified work item may continue while `pending`; different independent work MUST NOT begin during `pending` or `unresolved`. After clearing an `unresolved` blocker via a project resolution rule or human decision, the state transitions to `pending` (if the current work item continues) or `synchronized` (if synchronization is complete). Handoff blocking exists solely to preserve context between work items; FISS does not manage parallel work, and hooks, CI/CD, version control, and task trackers are not required.
 
-Standalone state documents may reside directly within `FISS/state/`. A registry or collection of items (such as ADRs, risks, open questions, or tasks) MUST NOT be scattered loosely across `FISS/state/`. Such a registry MUST be structured either as a dedicated composite area with its own `INDEX.md` (e.g. `FISS/state/adr/`, `FISS/state/risks/`, `FISS/state/open-questions/`), or as a consolidated single-file area (e.g. `FISS/state/open-questions.md`).
+Standalone state documents MAY reside directly within `FISS/state/`. A registry or collection of items (such as ADRs, risks, open questions, or tasks) MUST NOT be scattered loosely across `FISS/state/`. Such a registry MUST be structured either as a dedicated composite area with its own `INDEX.md` (e.g. `FISS/state/adr/`, `FISS/state/risks/`, `FISS/state/open-questions/`), or as a consolidated single-file area (e.g. `FISS/state/open-questions.md`).
 
-If current state is already tracked in an external tool, link to that authoritative source. For example, when tasks are tracked in an issue tracker, FISS must not create a duplicate tracker for the same items. Rules for transitioning state, if the project customizes skill behavior, reside in `FISS/overrides/`.
+If current state is already tracked in an external tool, link to that authoritative source. For example, when tasks are tracked in an issue tracker, FISS MUST NOT create a duplicate registry for the same items without an explicit source rule. Rules for overriding external mechanisms' state transitions reside in `FISS/overrides/`.
 
 ### Material Primarily for Humans
 
-The entire intellectual space should remain accessible to humans. The `FISS/human/` area is used when a team wants to separate materials that do not need to be included in routine agent context.
+The entire intellectual space SHOULD remain accessible to humans. The `FISS/human/` area is used when a team wants to separate materials that do not need to be included in routine agent context.
 
 - `FISS/human/knowledge/` contains standalone knowledge primarily intended for people. Like other FISS knowledge, it is canonical by default unless explicitly marked as derived.
 - `FISS/human/hmm/` contains derived Human Mental Model representations that help humans navigate and reason about complex systems. This area is intended for projects that need such representations; there is no need to create it prematurely.
 
 The `FISS/human/` directory also functions as a container. Inside it, a project MUST establish a `knowledge` area (directory `knowledge/` or file `knowledge.md`), an `hmm` area (directory `hmm/` or file `hmm.md`), or both. Placing files directly in the root of `FISS/human/` outside these areas is prohibited.
 
-HMM representations can be concept maps, architecture overviews, and dependency charts. Every HMM material must contain the exact English marker `Derived from:` followed by Markdown links to all material sources needed to understand and verify its origin. Sources are not limited to `FISS/human/knowledge/`; they may reside in `FISS/knowledge/project/`, `FISS/knowledge/subject/`, `FISS/state/`, `FISS/human/knowledge/`, or another relevant location. When a source changes, related HMM materials should be reviewed. Their existence alone never makes them canonical.
+HMM representations can be concept maps, architecture overviews, and dependency charts. Every HMM material MUST contain the exact English marker `Derived from:` as a dedicated line or block followed by Markdown links to all material sources needed to understand and verify its origin. Non-Markdown assets (such as `.svg` or `.png` diagrams) MUST be accompanied by a wrapper Markdown document containing `Derived from:` that embeds or links to the asset and serves as the index link target. Sources are not limited to `FISS/human/knowledge/`; they may reside in `FISS/knowledge/project/`, `FISS/knowledge/subject/`, `FISS/state/`, `FISS/human/knowledge/`, or another relevant location. When a source changes, related HMM materials SHOULD be reviewed. Their existence alone never makes them canonical.
 
 The name `FISS/human/` denotes intended audience and purpose, not access restriction. Document applicability is determined by read conditions and project policies.
 
@@ -388,35 +401,33 @@ The name `FISS/human/` denotes intended audience and purpose, not access restric
 
 ### Current Task and Outcomes
 
-Operational task materials may be kept in a designated task workspace, such as `_currenttask/` outside `FISS/`. This workspace can house task statements, research, plans, and intermediate artifacts, including operational artifacts described in the skills section. It serves as an active workspace for the task; its organization is defined by the team. Being located outside `FISS/` does not exclude these materials from the broader intellectual space of the project.
+Operational task materials may be kept in a designated task workspace, such as `_currenttask/` outside `FISS/`. This workspace can house task statements, research, plans, and intermediate artifacts, including operational artifacts described in the skills section. Operational artifacts are created during execution of a specific task, are not part of the project's intellectual space, and MUST NOT reside inside the `FISS/` directory. By contrast, if a separate handoff state file (such as `FISS/state/fiss-handoff.md`) is used, it is a state artifact of the intellectual space itself, not an operational artifact.
 
-If a project uses such a workspace, document its rules in an appropriate project document: for example, in `FISS/knowledge/project/` or in `FISS/overrides/` if overriding skill defaults.
+If a project uses such a workspace, document its rules in an appropriate project document: in `FISS/knowledge/project/` for standalone project rules, or in `FISS/overrides/` only when overriding an external mechanism's defaults.
 
 Workflow documentation should specify applicable project rules:
 
 - Which materials are temporary and what happens to them upon task completion;
-- What results must be transferred into durable knowledge and when;
+- What results MUST be transferred into durable knowledge and when;
 - Where task state is tracked;
 - Which files are committed to version control and which are excluded.
 
 It can also describe how logical artifacts used by skills map to project files or external systems.
 
-Thus, FISS accommodates both long-term knowledge and immediate state. Workflow rules tie them directly to ongoing team work.
+Thus, FISS accommodates long-term knowledge and current state while keeping task-level operational artifacts separate from `FISS/`. Workflow rules tie them directly to ongoing team work.
 
 ### Updating Materials
 
-The context applicability condition (`Read when`) declared in navigation serves as a natural guide for maintenance: if a task operated within the situation described by that condition and produced a FISS-relevant outcome by modifying domain rules, architecture, decisions, or project state, the materials describing them must be brought into alignment with the new reality. Operational work that uses the intellectual space as context without changing what it represents produces no FISS-relevant outcomes and requires no updates. Updating a document requires no separate modification marker — it is the direct consequence of producing a FISS-relevant outcome within the applicable context.
+The context applicability condition (`Read when`) declared in navigation serves as a natural guide for maintenance: if a task operated within the situation described by that condition and produced a FISS-relevant outcome by modifying domain rules, architecture, decisions, or project state, the materials describing them MUST be brought into alignment with the new reality. A purely read-only or operational request that uses the intellectual space as context without changing what it represents produces no FISS-relevant outcomes and requires no updates. Updating a document requires no separate modification marker — it is the direct consequence of producing a FISS-relevant outcome within the applicable context.
 
-To realize the [“Maintain context” principle](./intellectual-space.md#principle-continuous), it is recommended to incorporate a context audit into the standard task completion checklist:
+To realize the [“Maintain context” principle](./intellectual-space.md#principle-continuous), it is RECOMMENDED to incorporate a context audit into the standard task completion checklist:
 
 * Did valuable new knowledge emerge that benefits subsequent tasks? Transfer it to the appropriate area or primary external source.
 * Did rules, architectural decisions, constraints, or active state change? Update the affected documents.
 * Were files added, moved, or renamed? Update indexes, read conditions, and incoming links.
 * Did a canonical source change? Review related materials marked `Derived from:` and update or deprecate them as needed.
 
-In practice, this check is conveniently performed as part of task completion: review the work outcomes and determine whether they are FISS-relevant. FISS-relevant outcomes should be **preserved**, **handed off to the owner of the respective material**, or **explicitly classified** as not requiring persistence. Operational work that uses the intellectual space as context without changing what it represents produces no FISS-relevant outcomes and requires no integration. For example, a FISS maintenance skill can be created to classify outcomes in this way after each task and **consider work complete only after integrating** all FISS-relevant outcomes into the relevant sections of the intellectual space. For an individual developer, this may mean that after completing a task that produced FISS-relevant outcomes, they should ensure those outcomes are integrated into FISS before starting different independent work.
-
-In parallel work, this does not require waiting for other tasks to complete: if a task depends on an outcome that is not yet integrated into FISS, that outcome should be explicitly included in its working context. Once the dependent work is complete, the outcome should be integrated into FISS in the regular manner.
+In practice, this check is conveniently performed as part of completing a work item: review the work outcomes and determine whether they are FISS-relevant. Any FISS-relevant outcomes MUST be **captured** in the appropriate canonical sources or **explicitly classified** as not requiring persistence. If a work item transitioned the handoff to `pending` and produced no FISS-relevant outcomes, once that result is explicitly classified as requiring no FISS changes and no other blockers remain, the handoff state MUST transition back to `synchronized`. If a conflict, ambiguity, or blocker prevents synchronization, the handoff state remains `pending` or becomes `unresolved` until cleared by an explicit project resolution rule or human decision (after which it transitions to `pending` if the current work item continues, or `synchronized` if synchronization is complete). For example, a FISS maintenance skill can classify outcomes this way after each work item and **consider work complete only after synchronizing** all FISS-relevant outcomes. For an individual developer, this means ensuring outcomes are integrated into FISS before starting a different independent work item.
 
 This is the recommended maintenance workflow; specific roles and review moments are determined by the team.
 
@@ -431,7 +442,7 @@ This is the recommended maintenance workflow; specific roles and review moments 
 
 A **canonical source (source of truth)** is the authoritative location for particular knowledge or a class of information. Knowledge in FISS is canonical by default: if material does not contain `Derived from:`, it is a canonical source for the knowledge it contains. Canonicality is not assigned by directory or area.
 
-Projects may designate authoritative external sources or precedence rules for information classes. For example:
+Projects MAY designate authoritative external sources or precedence rules for information classes. For example:
 
 | Information Class | Potential Canonical Source |
 | --- | --- |
@@ -440,11 +451,11 @@ Projects may designate authoritative external sources or precedence rules for in
 | Project conventions | Relevant documents in `FISS/knowledge/` |
 | File change history | Version-control system |
 
-This illustrates separation of responsibilities rather than a fixed FISS hierarchy. Project rules should be placed where they will be encountered when working in that context; broad rules belong in `FISS/BOOTSTRAP.md`.
+This illustrates separation of responsibilities rather than a fixed FISS hierarchy. Project rules SHOULD be placed where they will be encountered when working in that context; broad rules belong in `FISS/BOOTSTRAP.md`.
 
-In accordance with the [“Keep canonical sources clear” principle](./intellectual-space.md#principle-canonical), the same knowledge MUST NOT be maintained independently in multiple places. If a copy, summary, map, diagram, or other representation is useful, exactly one representation remains canonical and every other one must be explicitly derived.
+In accordance with the [“Keep canonical sources clear” principle](./intellectual-space.md#principle-canonical), the same knowledge MUST NOT be maintained independently in multiple places. If a copy, summary, map, diagram, or other representation is useful, exactly one representation remains canonical and every other one MUST be explicitly derived.
 
-The only derivation marker is the exact English text `Derived from:`. It is never localized and must be followed by Markdown links leading directly to the source materials. Include every material source needed to understand the representation's origin and verify it:
+The only derivation marker is the exact English text `Derived from:`. It is never localized and MUST appear as a dedicated line or block (not embedded inside ordinary prose) followed immediately by a Markdown link or a Markdown list of Markdown links leading directly to the source materials. Include every material source needed to understand the representation's origin and verify it. Local source links MUST resolve to existing files in the project; external links are not verified locally:
 
 ```markdown
 Derived from:
@@ -452,7 +463,7 @@ Derived from:
 - [Payment domain](../../knowledge/subject/payment.md)
 ```
 
-This rule concerns duplicated knowledge, not matching fragments of text or useful differences in representation. A concise architecture diagram and a detailed description can coexist when the diagram identifies the description and any other material sources through `Derived from:`. Derived knowledge does not become canonical merely by existing, and it should be reviewed when its sources change.
+This rule concerns duplicated knowledge, not matching fragments of text or useful differences in representation. A concise architecture diagram and a detailed description can coexist when the diagram identifies the description and any other material sources through `Derived from:`. Derived knowledge does not become canonical merely by existing, and it SHOULD be reviewed when its sources change.
 
 When sources conflict, do not silently pick a preferred version. Apply the designated source rule. If no rule exists, resolving the conflict requires an explicit team decision.
 
@@ -481,24 +492,22 @@ Status or changelog notes are valuable when their omission could lead to misappl
 
 ## FISS and Agent Skills
 
-Skills belong to the intellectual space in a broad sense. However, skill formats, storage, installation, discovery, and invocation lie outside FISS. The standard does not require storing skills inside `FISS/`.
+Agent skills are external mechanisms used alongside the intellectual space, not part of the space itself. Skill formats, storage, installation, discovery, and invocation lie outside FISS. The standard does not require storing skills inside `FISS/`.
 
 Interactions with external skills rely on the [“Keep external mechanisms independent” principle](./intellectual-space.md#principle-composable): external mechanisms remain independent, while the standard supports a project-level override mechanism to adapt their behavior without modifying the mechanisms themselves.
 
-If the project uses overrides, the root index must include a link to `FISS/overrides/INDEX.md` with the read condition "Read before using any skill." For example:
+If the project uses overrides, the root index MUST include a link to `FISS/overrides/INDEX.md` with a read condition requiring it before using any external mechanism (including agent skills). For example:
 
 ```markdown
 - [Project Overrides](overrides/INDEX.md)
-  Read when: using or preparing to use any skill.
+  Read when: using or preparing to use any external mechanism (including agent skills).
 ```
 
 ### Operational Artifacts
 
-An **operational artifact** is an artifact that is not merely descriptive, but is actively utilized during work as a functional component of the process.
+An **operational artifact** is an artifact created during the execution of a specific task that records its intermediate result or working state and serves as input for subsequent lifecycle stages and other participants in the work. Operational artifacts are not part of the project's intellectual space and MUST NOT reside inside the `FISS/` directory. By contrast, a dedicated handoff state file (such as `FISS/state/fiss-handoff.md`), if used, is a state artifact of the intellectual space itself and is resolved separately under the handoff protocol rules.
 
-An intellectual space comprises more than static knowledge and instructions. It includes operational artifacts that guide a task through its lifecycle. For example, a statement defines the task, a plan guides execution, and verification evidence substantiates task completion.
-
-One possible workflow:
+For example, a task statement defines the task, a plan guides execution, and verification evidence substantiates task completion. One possible workflow:
 
 ```text
 intent → statement → research → decisions → plan → changes → result → verification
@@ -506,9 +515,9 @@ intent → statement → research → decisions → plan → changes → result 
 
 This is an illustrative workflow, not a FISS mandate. Process stages may produce operational artifacts; a dedicated file for each stage is not required. The operational nature is determined by an artifact's role in the workflow, not its format, directory, or retention period.
 
-A skill must reference operational artifacts by logical purpose and may define a **default filename**. For example, a planning skill creates a plan in `plan.md`, while an execution skill reads and executes that artifact. Skills operating on the same artifact must use consistent logical naming and default filenames, or adhere to project-defined mappings.
+A FISS-compatible skill identifies operational artifacts by logical purpose and may define a **default filename**. For example, a planning skill creates a plan in `plan.md`, while an execution skill reads and executes that artifact. FISS-compatible skills operating on the same artifact resolve it to the same project-configured location.
 
-The project specifies the location of operational artifacts in a relevant document in `FISS/overrides/`:
+A project MAY define one or both of the following — in `FISS/overrides/` when overriding an external mechanism's default path, or in `FISS/knowledge/project/` for standalone project workspace rules:
 
 ```markdown
 Operational artifacts for the current task are located in `_currenttask/`.
@@ -525,18 +534,18 @@ This rule specifies the full path for a particular artifact and overrides its de
 Before reading or creating an operational artifact, an agent MUST resolve its location in the following order:
 
 1. Explicit project path for the specific logical artifact;
-2. Shared task-artifact directory plus the skill default filename;
-3. Repository convention or skill default behavior.
+2. Shared task-artifact directory plus the default filename;
+3. Repository convention or external mechanism default.
 
-Skills using the same operational artifact within a task must resolve to the same location. If an existing artifact is in another location or rules conflict, resolve discrepancies via canonical source rules rather than creating duplicate instances. For parallel tasks, provide separate task workspaces or another unambiguous method to distinguish artifacts.
+Skills using the same operational artifact within a task resolve it to the same location. If an existing artifact is in another location or rules conflict, resolve discrepancies via the project's source rules rather than creating duplicate instances.
 
 ### Project Overrides
 
-`FISS/overrides/` contains project-specific overrides to the rules and behavior of **mechanisms external to the project and its intellectual space** that are used by the project. For example, skills. Project-specific rules and behaviors that do not override external mechanisms should be stored in `FISS/knowledge/project/`.
+`FISS/overrides/` contains **ONLY** project-specific overrides to rules, default settings, or adaptation points already defined by **external mechanisms** used by the project (such as agent skills, tools, or processes). Standalone project rules, standards, and behaviors that do not override an external mechanism MUST be stored in `FISS/knowledge/project/` (or in `FISS/BOOTSTRAP.md` if baseline context).
 
 A skill should embody portable reasoning and procedures. A project may tailor where artifacts reside, how records are formatted, what constitutes acceptable verification, and when an agent must pause for human review. These project-specific rules should not be hardcoded into skills, which would undermine portability.
 
-For such rules, an optional composite area `FISS/overrides/` is recommended:
+Overrides are OPTIONAL; however, if a project uses overrides, `FISS/overrides/` MUST be a composite area with `INDEX.md`:
 
 ```text
 FISS/
@@ -548,7 +557,7 @@ FISS/
     │   ├── open-questions.md
     │   ├── adr.md
     │   ├── risks.md
-    │   ├── task-execution.md
+    │   └── task-execution.md
     ├── governance.md
     ├── artifacts.md
     ├── templates.md
@@ -558,9 +567,9 @@ FISS/
     └── style.md
 ```
 
-This is an illustrative structure, not a mandatory set of files. Create only documents where the project genuinely customizes or standardizes a rule. `FISS/overrides/INDEX.md` remains the single entry point as the area expands. Maintain a single entry point, avoiding parallel competing rule definitions.
+This is an illustrative structure, not a mandatory set of files. Create only documents where the project genuinely overrides a rule or default of an external mechanism. `FISS/overrides/INDEX.md` remains the single entry point as the area expands. A project MUST maintain a single entry point and MUST NOT maintain a parallel override entry point elsewhere.
 
-`FISS/overrides/INDEX.md` links to active override documents with read conditions. Applicability is determined by the subject matter, not by skill names: skills can be renamed, combined, or refactored. Skill names are not needed for navigation. For example:
+`FISS/overrides/INDEX.md` links to active override documents with read conditions. An override path, navigation entry, or `Read when:` condition MAY explicitly name the overridden external mechanism or skill (for example, `FISS/overrides/skills/writing-plans.md` and mentioning the skill name in `Read when:`). When an override rule applies across multiple mechanisms, grouping navigation by the subject of the rule SHOULD be preferred. For example:
 
 ```markdown
 # Project Overrides
@@ -571,17 +580,17 @@ This is an illustrative structure, not a mandatory set of files. Create only doc
   Read when: planning verification and confirming completion.
 ```
 
-In this example, `skills/` is a container within `FISS/overrides/`: links to its documents reside in `FISS/overrides/INDEX.md`. A standalone `FISS/skills/` area is not created. Rules, state transitions, and lifecycle behaviors for skills reside in overrides, while active questions, risks, and decisions belong in their respective areas or external tools.
+In this example, `skills/` is a container within `FISS/overrides/`: links to its documents reside in `FISS/overrides/INDEX.md`. A standalone `FISS/skills/` area is not created. Rules, state transitions, and lifecycle behaviors overriding external mechanisms reside in `FISS/overrides/`, while active questions, risks, and decisions belong in their respective areas or external tools.
 
-Before using any skill, an agent MUST read the override entry point if it exists, and select applicable documents according to read conditions. Reading all override documents is not required. This is a foundational rule for agent-project interaction that need not be repeated in each skill.
+Before using any external mechanism (including agent skills), an agent MUST read the override entry point if it exists, and select applicable documents according to read conditions. Reading all override documents is not required. This is a foundational rule for agent-project interaction that need not be repeated in each skill.
 
-In the absence of an explicit rule, the agent applies explicit project rules, followed by detected repository conventions, and finally skill defaults. An override replaces only the behavior it explicitly defines; other skill rules remain intact. Conflicts with other explicit project rules are resolved via source rules. Overrides do not bypass runtime execution limits; if a rule cannot be applied, the agent must report the situation to a human.
+In the absence of an explicit override, the agent applies other explicit project rules and canonical sources, followed by detected repository conventions, and finally the external mechanism's default (for example, the skill default). An override replaces only the behavior it explicitly defines; other rules of the external mechanism remain intact. Conflicts with other explicit project rules MUST be resolved via source rules. Overrides do not bypass runtime execution limits; if a rule cannot be applied, the agent MUST report the situation to a human.
 
-Overrides are canonical human-readable documents, not opaque variable tables. They articulate rules directly and reference existing knowledge, external systems, and project artifacts. A separate YAML configuration with identical settings is unnecessary. Where tools require machine formats, they must be generated as derived knowledge of canonical documents and contain `Derived from:` with links to those documents.
+Overrides are canonical human-readable documents, not opaque variable tables. They articulate rules directly and reference existing knowledge, external systems, and project artifacts. A separate YAML configuration with identical settings is unnecessary. Where tools require machine formats, they MAY exist only as derived knowledge of canonical documents and MUST contain `Derived from:` with links to those documents.
 
 ### What Can Be Overridden
 
-The following categories outline common project rule customizations. All paths in the last column are relative to the project root:
+The following categories outline common customizations. These documents are placed in `FISS/overrides/` **only when overriding an external mechanism**; otherwise, standalone project rules in these categories belong in `FISS/knowledge/project/` (or `FISS/BOOTSTRAP.md`). All paths in the last column are relative to the project root:
 
 | Category | What the Document Governs | Example Files |
 | --- | --- | --- |
@@ -590,7 +599,7 @@ The following categories outline common project rule customizations. All paths i
 | Artifacts and Paths | Locations of ADRs, domain knowledge, open questions, risks, glossaries; shared task artifact directory and specific artifact paths | `FISS/overrides/artifacts.md` |
 | Templates and Formats | Structures of ADRs, task plans, risk logs, prescriptive rules, commit messages, PR descriptions | `FISS/overrides/templates.md` |
 | Verification | Verification commands, acceptable evidence, completion criteria, required independent reviews | `FISS/overrides/verification.md` |
-| Orchestration | Retry limits, model and role assignments, disambiguation rules, concurrency, worktrees | `FISS/overrides/orchestration.md` |
+| Orchestration | Retry limits, model and role assignments, disambiguation rules | `FISS/overrides/orchestration.md` |
 | Context and Memory | Context compaction thresholds, checkpoints, knowledge consolidation, obsolescence signals | `FISS/overrides/context-and-memory.md` |
 | Language and Style | Documentation languages, communication register, author voice, cognitive bias checks | `FISS/overrides/style.md` |
 
@@ -620,28 +629,30 @@ This document does not modify the skill itself. It clarifies how the skill must 
 
 ### Operational Artifacts and Portability
 
-A skill working with an operational artifact must not assume its specific location.
+A FISS-compatible skill working with an operational artifact does not assume a fixed project location.
 
-For example, a skill may operate on a task plan and set a specific filename for it, such as `plan.md`, but must not assume that this file is always located in:
+For example, a skill may operate on a task plan and set a default filename for it, such as `plan.md`, without assuming that this file is always located in:
 
 ```text
 _currenttask/plan.md
 ```
 
-We can define a common directory for all operational artifacts, for example in `FISS/overrides/artifacts.md` like this:
+When overriding external mechanism defaults, the project can define a shared directory for operational artifacts — and, if needed, an explicit path for a specific artifact — in `FISS/overrides/artifacts.md`:
 
 ```md
-# Skills
+# Operational Artifacts
 
 All operational artifacts in the project are stored in the `_currenttask/` directory.
+
+The task plan operational artifact is located at `_currenttask/task-plan.md`.
 ```
 
-If it is necessary to change the artifact's filename (when it is specified inside the skill as `plan.md`), this is an override of skill behavior, which can be configured in `FISS/overrides/skills/writing-plans.md` like this:
+By contrast, overrides of a specific skill's workflow or behavior (rather than artifact paths) belong in `FISS/overrides/skills/<skill-name>.md`, for example `FISS/overrides/skills/writing-plans.md`:
 
 ```md
-# Paths
+# Writing Plans
 
-The operational artifact of the current task plan must be located at `_currenttask/task-plan.md`
+When preparing a plan for this project, include a rollback section for every database migration step.
 ```
 
 
@@ -651,33 +662,57 @@ The operational artifact of the current task plan must be located at `_currentta
 
 ## Conformance Checklist
 
-This checklist consolidates the requirements for validating project conformance:
+This checklist consolidates the requirements and recommendations for validating project conformance.
+
+### Mandatory Requirements (`MUST` / `MUST NOT`)
 
 - The project root contains `FISS/INDEX.md` and `FISS/BOOTSTRAP.md`.
+- The chosen handoff mechanism (for example, an external mechanism via VCS/git hooks/CI/CD, an existing canonical state mechanism, or a state file with standard agent behavior) is documented in `FISS/BOOTSTRAP.md` (or in project rules under `FISS/knowledge/project/`, if used), and NOT in `FISS/INDEX.md`.
+- If a separate handoff file is used inside `FISS/`, it is reachable through `FISS/INDEX.md` navigation.
 - The root index links to `FISS/BOOTSTRAP.md` with a read condition requiring it before work begins on the project.
-- The root index is recommended to reference the adopted standard edition: official website `https://fiss.vorozhko.ru` and/or GitHub mirror `https://github.com/AndreyVorozhko/fiss` as fallback.
-- Every used area is reachable via navigation from the root index; composite areas contain an `INDEX.md` linking to their contents.
-- Every index navigation link is formatted as a strict two-line entry with the mandatory English read condition marker `Read when:` defining context applicability, and resolves to an existing target.
-- If overrides are used, the root index links to `FISS/overrides/INDEX.md` with the read condition "Read when: using or preparing to use any skill"; agents check applicable documents before running skills.
-- If skills share operational artifacts, default filenames and path override rules are coordinated between skills and project documentation.
-- Single-file areas may use project-defined filenames; containers without an index are reachable through navigation of their enclosing area.
-- If the `FISS/knowledge/` directory is used, it contains only a `subject` area (directory or file) and/or a `project` area (directory or file); files do not reside directly in the root of `FISS/knowledge/`.
-- If the `FISS/human/` directory is used, it contains only a `knowledge` area (directory or file) and/or an `hmm` area (directory or file); files do not reside directly in the root of `FISS/human/`.
-- If the `FISS/state/` directory is used, individual state documents may reside directly in it, while item registries (ADRs, risks, open questions) are organized as composite areas with `INDEX.md` or consolidated single files, rather than scattered loose files.
-- The FISS handoff state is recorded in one resolved logical artifact or canonical state mechanism; it identifies the current work item (or links to its canonical source) and does not duplicate task status or create a task registry.
-- Before new independent work begins, the agent determines the handoff state. If no applicable project-defined transition mechanism exists, the agent records the new work as `pending` before substantive work when the state is `synchronized`; it does not start different work from `pending` or `unresolved`. The identified current work may continue while `pending`.
-- Work is handed off as `synchronized` only after its FISS-relevant outcomes have been captured, delegated, or explicitly classified as requiring no persistence. Work that produced no FISS-relevant outcomes leaves the state unchanged. A blocking decision leaves the state `pending` or `unresolved`.
-- Projects may define transition enforcement, but FISS does not require a hook, CI/CD, version control, task tracker, or other enforcement infrastructure.
-- Indexes focus on navigation, while `FISS/BOOTSTRAP.md` provides concise baseline context.
-- Knowledge without `Derived from:` is canonical by default; no separate canonical marker is required.
-- Every derived material uses the exact English marker `Derived from:`, followed by links to all material sources, and those links resolve when the sources are part of the project.
-- Every material in `FISS/human/hmm/` is marked as derived and links to its source or sources.
-- The same knowledge is not maintained by multiple independent canonical sources; suspected semantic duplication that cannot be established mechanically is reviewed by a person.
-- Established source rules are applied when sources conflict; a conflict without such a rule requires an explicit project decision.
-- If a root agent instruction file (`AGENTS.md`) is present, it directs agents to `FISS/INDEX.md` without duplicating space content.
-- If a task workflow is documented, applicable rules for handling operational artifacts are specified.
+- Every used area is reachable via navigation from `FISS/INDEX.md`; every composite area contains an `INDEX.md` linking to its materials and child areas.
+- Indexes contain navigation and context-selection information, not primary detailed area content; `FISS/BOOTSTRAP.md` provides concise baseline context rather than acting as an index.
+- Every index navigation entry uses the strict two-line format with the mandatory non-localized English marker `Read when:` followed by a non-empty situational trigger (not a passive description).
+- Local index links target a Markdown file (`.md`) or the `INDEX.md` of a composite area, MUST NOT target a bare directory without `INDEX.md`, and resolve to an existing file.
+- External HTTP(S) links used in indexes adhere to the strict two-line format with `Read when:`.
+- Non-Markdown assets (for example, `.svg` or `.png` diagrams) are referenced in index navigation through a wrapper Markdown document that embeds or links to the asset — and contains `Derived from:` when the asset is derived (for example, in `FISS/human/hmm/`).
+- If a single-file area becomes a composite area, all incoming links are updated to its new `INDEX.md`.
+- If the `FISS/knowledge/` directory is used, it functions as a container containing only a `subject` area (`subject/` or `subject.md`) and/or a `project` area (`project/` or `project.md`); no files reside directly in `FISS/knowledge/` outside of `subject` and `project`.
+- If the `FISS/human/` directory is used, it functions as a container containing only a `knowledge` area (`knowledge/` or `knowledge.md`) and/or an `hmm` area (`hmm/` or `hmm.md`); no files reside directly in `FISS/human/` outside of `knowledge` and `hmm`.
+- If the `FISS/state/` directory is used, individual state documents (such as `fiss-handoff.md`) MAY reside directly in it, while item registries (ADRs, risks, open questions) are organized as composite areas with `INDEX.md` or consolidated single files, not scattered loose files.
+- Custom areas added inside `FISS/` follow all standard structural and navigation rules.
+- If overrides are used, `FISS/overrides/` is a composite area with `INDEX.md`, serves as the sole override entry point (no parallel override entry point exists elsewhere), and contains only overrides of external mechanisms (standalone project rules reside in `FISS/knowledge/project/` or `FISS/BOOTSTRAP.md`).
+- When overrides exist, `FISS/INDEX.md` links to `FISS/overrides/INDEX.md` with a read condition requiring it before using any external mechanism (including agent skills); agents read the override entry point and applicable override documents before using any external mechanism.
+- Override documents are canonical human-readable documents; any machine-readable representation exists only as derived knowledge containing `Derived from:` with a link to the canonical override document and is not maintained independently.
+- An override conflict with another explicit project rule is resolved via the project's source rules; an agent that cannot apply an override reports the condition to a human.
+- The FISS handoff record (if a separate file is used) is treated as a state artifact of the intellectual space (not an operational task artifact) and resolved via an explicit project-defined path or the default `FISS/state/fiss-handoff.md`.
+- The handoff record identifies the FISS synchronization state (`synchronized`, `pending`, or `unresolved`) and the current work item (or links to its canonical external source), and does not duplicate externally owned task status or become a competing task registry.
+- Before starting a new independent work item, the agent determines the handoff state. When no project-defined transition mechanism exists, the agent records the new work item and sets the state to `pending` before substantive work from `synchronized`; does not start a different independent work item from `pending` or `unresolved`; and stops substantive work if the state or work item identity cannot be determined.
+- When a work item ends, FISS-relevant outcomes are either captured in canonical sources or explicitly classified as not requiring persistence. If a work item transitioned handoff to `pending` and produced no FISS-relevant outcomes, the state transitions back to `synchronized` once explicitly classified and unblocked. Clearing an `unresolved` blocker requires an explicit project resolution rule or human decision, after which the state transitions to `pending` (if the current work item continues) or `synchronized` (if synchronization is complete).
+- Agents MUST NOT infer `synchronized` from task completion, risk level, or confidence alone.
+- Operational artifacts created during task execution are not part of the intellectual space and MUST NOT reside inside `FISS/`. Their locations are resolved in order: (1) explicit project path, (2) shared task-artifact directory plus default filename, (3) repository convention or external mechanism default.
+- Agents MUST NOT create a duplicate instance of an operational artifact solely because another location was expected; conflicting locations are resolved using source rules.
+- Knowledge without `Derived from:` is canonical by default. Every derived material uses the exact non-localized English marker `Derived from:` as a dedicated line or block followed by Markdown links to all material sources, and local source links resolve to existing files in the project.
+- Every material in `FISS/human/hmm/` is marked as derived with `Derived from:` and links to its source or sources.
+- The same knowledge is not maintained independently in multiple canonical sources; suspected semantic duplication that cannot be established mechanically is reviewed by a person.
+- Different meanings of the same word (homonyms) have separate definitions with their applicable area identified.
+- No competing registry is created inside FISS for any externally owned canonical state without an explicit source rule.
+- Established source rules are applied when sources conflict; a conflict without a rule requires an explicit project decision.
+- If a root agent instruction file (`AGENTS.md` or equivalent) is present, it directs agents to `FISS/INDEX.md` and does not duplicate space content.
 
-Other areas and mechanisms are introduced as needed.
+### Recommendations & Optional Practices (`SHOULD` / `MAY`)
+
+- Referencing the adopted FISS edition in `FISS/INDEX.md`: official website `https://fiss.vorozhko.ru` and/or GitHub mirror `https://github.com/AndreyVorozhko/fiss` as fallback (providing both is RECOMMENDED).
+- Single-file areas MAY use project-defined filenames (outside reserved names) and SHOULD be structured modularly for future decomposition.
+- Subdirectories inside `FISS/knowledge/` (`subject/`, `project/`), `FISS/human/` (`knowledge/`, `hmm/`), and their nested subdirectories MAY function either as composite areas with `INDEX.md` or as containers without `INDEX.md` when all child files and areas are reachable from an enclosing index.
+- Override paths, navigation entries, and `Read when:` conditions MAY name the overridden skill or external mechanism; grouping by subject SHOULD be preferred when a rule applies across multiple mechanisms.
+- `FISS/state/fiss-handoff.md` is the recommended default path when using a separate handoff file.
+- A project MAY define transition enforcement mechanisms, but FISS does not require hooks, CI/CD, version control, a task tracker, or any other enforcement infrastructure.
+- A term with the same meaning across multiple areas SHOULD have one definition with cross-references.
+- When a canonical source changes, related derived knowledge SHOULD be reviewed and updated as needed.
+- Optional areas (`knowledge/`, `state/`, `overrides/`, `human/`) and custom areas are introduced only as needed.
+- Optional machine-readable representations of overrides MAY exist as derived knowledge.
+- If a task workflow is documented, project rules MAY specify how temporary operational artifacts are handled.
 
 Structural checks can be automated. A linting tool (e.g., [`fiss-lint`](https://github.com/AndreyVorozhko/fiss-lint)) can verify required files, link integrity, the two-line navigation format, presence of the mandatory `Read when:` marker, and naming conventions.
 
@@ -699,7 +734,7 @@ To support the standard, automate conformance verification, and streamline proje
 Key capabilities:
 - **Structural verification:** verifies required files (`FISS/INDEX.md`, `FISS/BOOTSTRAP.md`) and directory layouts (`knowledge/`, `human/`, `state/`).
 - **Navigation validation:** enforces the strict two-line index format and the mandatory non-localized `Read when:` marker.
-- **Link integrity:** checks that all index targets resolve to existing files and validates `Derived from:` markers for derived knowledge.
+- **Link integrity:** checks that all local index targets resolve to existing files and validates `Derived from:` markers (including local source links) for derived knowledge.
 - **CI/CD integration:** runs fast in developer terminals or automated CI/CD pull request workflows.
 
 Project repository: [github.com/AndreyVorozhko/fiss-lint](https://github.com/AndreyVorozhko/fiss-lint)
@@ -709,9 +744,9 @@ Project repository: [github.com/AndreyVorozhko/fiss-lint](https://github.com/And
 **[`fiss-skills`](https://github.com/AndreyVorozhko/fiss-skills)** is a collection of specialized agent skills for AI assistants working within FISS intellectual spaces.
 
 Included skills:
-- **`fiss-init`:** initializes a new conforming FISS intellectual space from scratch. Scaffolds root files, analyzes project to discover work classes (FISS-relevant vs operational), creates work classification taxonomy, establishes entry points, and configures handoff mechanisms. Use when a repository does not have a conforming FISS space.
-- **`fiss-maintain`:** maintains intellectual space continuity across task transitions. Distinguishes FISS-relevant work from operational work, manages handoff state transitions (`pending` → `synchronized`) for work that produces FISS-relevant outcomes, maintains work classification taxonomy, updates navigation and links, resolves operational artifact locations, and persists task context.
-- **`fiss-validate`:** performs read-only structural and semantic validation of the intellectual space against standard invariants without mutating files. Verifies work classification taxonomy, checks that handoff gate requirements apply only to FISS-relevant work, and validates that operational work correctly bypasses gate transitions, complementing static linter checks.
+- **`fiss-init`:** initializes a new conforming FISS intellectual space from scratch. Scaffolds root files (`FISS/INDEX.md`, `FISS/BOOTSTRAP.md`), establishes navigation and optional areas, documents the chosen handoff mechanism in `FISS/BOOTSTRAP.md` (or project rules under `FISS/knowledge/project/`), and initializes handoff state. Use when a repository does not have a conforming FISS space.
+- **`fiss-maintain`:** maintains intellectual space continuity across work items. Distinguishes work items (bounded units of work capable of producing FISS-relevant outcomes) from purely read-only or operational requests, manages handoff state transitions (`synchronized` ↔ `pending`, `pending` → `unresolved` → `pending`/`synchronized`), ensures FISS-relevant outcomes are captured or explicitly classified before returning to `synchronized`, updates navigation and links, resolves operational artifact locations outside `FISS/`, and preserves project context.
+- **`fiss-validate`:** performs read-only structural and semantic validation of the intellectual space against standard invariants without mutating files. Checks conformance with the FISS Handoff Protocol (including work item tracking, transition rules, and documentation of the chosen handoff mechanism), override boundaries, canonical source rules, and operational artifact separation, complementing static linter checks.
 
 Project repository: [github.com/AndreyVorozhko/fiss-skills](https://github.com/AndreyVorozhko/fiss-skills)
 
